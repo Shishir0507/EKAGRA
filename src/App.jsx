@@ -1,4 +1,5 @@
 
+
 import { useState, useEffect } from "react";
 import Timer from "./components/timer";
 import Stats from "./components/stats";
@@ -78,40 +79,40 @@ function App() {
     return () => clearInterval(id);
   }, [running]);
 
-  useEffect(() => {
-    if (!running || time !== 0) return;
+useEffect(() => {
+  if (!running || time !== 0) return;
 
-    setRunning(false);
-    playSound();
+  setRunning(false);
+  playSound();
 
-    if (mode === "focus") {
-      const count = todayData.sessions + 1;
+  if (mode === "focus") {
+    const count = todayData.sessions + 1;
+    const nextMode = count % 4 === 0 ? "long" : "short";
 
-      setDailyLog(log => ({
-        ...log,
-        [today]: {
-          ...(log[today] || { sessions: 0, minutes: 0, breaks: 0 }),
-          sessions: count,
-          minutes: (log[today]?.minutes || 0) + durations.focus
-        }
-      }));
+    setDailyLog(log => ({
+      ...log,
+      [today]: {
+        ...(log[today] || { sessions: 0, minutes: 0, breaks: 0 }),
+        sessions: (log[today]?.sessions || 0) + 1,
+        minutes: (log[today]?.minutes || 0) + durations.focus
+      }
+    }));
 
-      const nextMode = count % 4 === 0 ? "long" : "short";
-      setMode(nextMode);
-      setTime(durations[nextMode] * 60);
-    } else {
-      setDailyLog(log => ({
-        ...log,
-        [today]: {
-          ...(log[today] || { sessions: 0, minutes: 0, breaks: 0 }),
-          breaks: (log[today]?.breaks || 0) + 1
-        }
-      }));
+    setMode(nextMode);
+    setTime(durations[nextMode] * 60);
+  } else {
+    setDailyLog(log => ({
+      ...log,
+      [today]: {
+        ...(log[today] || { sessions: 0, minutes: 0, breaks: 0 }),
+        breaks: (log[today]?.breaks || 0) + 1
+      }
+    }));
 
-      setMode("focus");
-      setTime(durations.focus * 60);
-    }
-  }, [time, running, mode]);
+    setMode("focus");
+    setTime(durations.focus * 60);
+  }
+}, [time, running, mode]);
 
   useEffect(() => {
     localStorage.setItem("dailyLog", JSON.stringify(dailyLog));
@@ -173,5 +174,6 @@ function App() {
     </div>
   );
 }
+
 
 export default App;
