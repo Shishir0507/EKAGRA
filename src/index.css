@@ -1,0 +1,23 @@
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid #713737;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #fff;
+  color: #AF4949;
+}
